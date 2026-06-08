@@ -23,7 +23,10 @@ public class Main {
                     int suprafata = Integer.parseInt(v[4].trim());
 
                     Judete j = new Judete(codIso, numeJudet, regiuneDezv, nrLoc, suprafata);
-
+                    ///test
+                    ///System.out.println(j);
+                    ///posibilitatea de a afisa pe ecran
+                    System.out.println(j);
                     wr.println(j.asCSVLine());
                 }
             }
