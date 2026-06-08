@@ -1,3 +1,5 @@
+import java.util.List;
+
 public class Judete {
     protected String codIso;
     protected String numeJudet;
@@ -15,6 +17,56 @@ public class Judete {
 
     public String asCSVLine() {
         return codIso + " " + numeJudet + " " + regiuneDezv + " " + nrLoc + " " + suprafata;
+    }
+
+    public void setCodIso(String codIso)
+    {
+        if (codIso.isEmpty()){
+            throw new IllegalArgumentException("Nu sunt locuitori");
+        }
+        this.nrLoc = nrLoc;
+    }
+
+    public void setNumeJudet(String numeJudet)
+    {
+        if (numeJudet.isEmpty()){
+            throw new IllegalArgumentException("Nu sunt locuitori");
+        }
+        this.nrLoc = nrLoc;
+    }
+
+    public void setRegiuneDezv(String regiuneDezv)
+    {
+        if (regiuneDezv.isEmpty()){
+            throw new IllegalArgumentException("Nu sunt locuitori");
+        }
+        this.nrLoc = nrLoc;
+    }
+
+    public void setNrLoc(int nrLoc)
+    {
+        if (nrLoc <= 0){
+            throw new IllegalArgumentException("Nu sunt locuitori");
+        }
+        this.nrLoc = nrLoc;
+    }
+
+    public void setSuprafata(int suprafata)
+    {
+        if (suprafata <= 0){
+            throw new IllegalArgumentException("Nu exista spatiu");
+        }
+    }
+
+    static double densitate(List<Judete> judet){
+        double Densitate = 0;
+        Judete j = null;
+            if (j.nrLoc <= 0 || j.suprafata <= 0) {
+                throw new IllegalArgumentException("Date invalide pentru calcularea densitatii");
+            }
+            Densitate = j.nrLoc / j.suprafata;
+            System.out.println(Densitate);
+            return Densitate;
     }
 
     public String toString() {
