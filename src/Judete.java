@@ -22,25 +22,25 @@ public class Judete {
     public void setCodIso(String codIso)
     {
         if (codIso.isEmpty()){
-            throw new IllegalArgumentException("Nu sunt locuitori");
+            throw new IllegalArgumentException("Nu are cod");
         }
-        this.nrLoc = nrLoc;
+        this.codIso = codIso;
     }
 
     public void setNumeJudet(String numeJudet)
     {
         if (numeJudet.isEmpty()){
-            throw new IllegalArgumentException("Nu sunt locuitori");
+            throw new IllegalArgumentException("Nu are nume");
         }
-        this.nrLoc = nrLoc;
+        this.numeJudet = numeJudet;
     }
 
     public void setRegiuneDezv(String regiuneDezv)
     {
         if (regiuneDezv.isEmpty()){
-            throw new IllegalArgumentException("Nu sunt locuitori");
+            throw new IllegalArgumentException("Nu are regiune");
         }
-        this.nrLoc = nrLoc;
+        this.regiuneDezv = regiuneDezv;
     }
 
     public void setNrLoc(int nrLoc)
@@ -56,6 +56,7 @@ public class Judete {
         if (suprafata <= 0){
             throw new IllegalArgumentException("Nu exista spatiu");
         }
+        this.suprafata = suprafata;
     }
 
     static double densitate(List<Judete> judet){
@@ -65,6 +66,7 @@ public class Judete {
                 throw new IllegalArgumentException("Date invalide pentru calcularea densitatii");
             }
             Densitate = j.nrLoc / j.suprafata;
+            ///test
             System.out.println(Densitate);
             return Densitate;
     }
